@@ -1,0 +1,78 @@
+{
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "eslint.config.js",
+    "prettier.config.js",
+    "vite.config.js"
+  ],
+  "compilerOptions": {
+    "target": "ES2022",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "paths": {
+      "@web/*": [
+        "src/*"
+      ],
+      "@web/public/*": [
+        "public/*"
+      ],
+      "@web/components": [
+        "src/components/index.ts"
+      ],
+      "@web/layouts": [
+        "src/layouts/index.ts"
+      ],
+      "@web/stores": [
+        "src/stores/index.ts"
+      ],
+      "@web/libs": [
+        "src/libs/index.ts"
+      ],
+      "@api": [
+        "../api/src/index.ts"
+      ],
+      "@api/*": [
+        "../api/src/*"
+      ],
+      "@libs": [
+        "../../packages/libs/src/index.ts"
+      ],
+      "@libs/*": [
+        "../../packages/libs/src/*"
+      ],
+      "@ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@ui/*": [
+        "../../packages/ui/src/*"
+      ],
+      "@ui/components": [
+        "../../packages/ui/src/components/index.ts"
+      ],
+      "@ui/layouts": [
+        "../../packages/ui/src/layouts/index.ts"
+      ]
+    },
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "vite/client"
+    ],
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    /* Linting */
+    "skipLibCheck": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  }
+}
