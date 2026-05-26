@@ -1,8 +1,10 @@
 import { Elysia } from 'elysia'
 import { openapi, fromTypes } from '@elysiajs/openapi'
+import { swagger } from '@elysiajs/swagger'   // ✅ 新增
 import { cors } from '@elysiajs/cors'
 
 import { otel } from '@api/modules'
+import usersRoute from './routes/users'
 
 export const app = new Elysia()
     .use(
@@ -14,12 +16,14 @@ export const app = new Elysia()
             )
         })
     )
+    .use(swagger())   // ✅ 新增 Swagger UI
     .use(otel)
     .use(
         cors({
             origin: 'http://localhost:3000'
         })
     )
+    .use(usersRoute)
     .get('/', () => 'Hello Elysia')
     .listen(Bun.env.PORT ?? 3001)
 

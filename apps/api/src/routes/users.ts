@@ -1,7 +1,10 @@
 import { Elysia, t } from 'elysia';
+import { db } from '../database/database';
+import { user } from '../database/schema/auth-schema';
+import { eq } from 'drizzle-orm';
 
 const UserSchema = t.Object({
-  id: t.Number(),
+  id: t.String(),       // user 表的 id 是 text 类型
   name: t.String(),
   email: t.String({ format: 'email' }),
 });
@@ -13,17 +16,25 @@ const ErrorSchema = t.Object({
 const usersRoute = new Elysia({ prefix: '/users' })
   .get(
     '/:id',
-    ({ params, status }) => {
-      if (params.id === 1) {
-        return {
-          id: 1,
-          name: 'John Doe',
-          email: 'john.doe@example.com',
-        };
+    async ({ params, status }) => {
+      // 使用 db.select() 安全查询（因为 db 实例没有挂载 schema）
+      const rows = await db
+        .select({
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        })
+        .from(user)
+        .where(eq(user.id, params.id))
+        .limit(1);
+
+      const foundUser = rows[0];
+
+      if (!foundUser) {
+        return status(404, { message: 'User not found' });
       }
 
-      // 使用 status 辅助函数直接返回状态码和对应的数据
-      return status(404, { message: 'User not found' });
+      return foundUser;
     },
     {
       response: {
@@ -31,7 +42,7 @@ const usersRoute = new Elysia({ prefix: '/users' })
         404: ErrorSchema,
       },
       params: t.Object({
-        id: t.Numeric(),
+        id: t.String(), // 与 user.id 的 text 类型匹配
       }),
     }
   );

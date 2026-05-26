@@ -9,10 +9,11 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
-
 import StoreDevtools from '../lib/demo-store-devtools'
-
 import appCss from '../styles.css?url'
+
+// 正确导入你刚刚写好的组件
+import { NotFound } from '../components/NotFound'
 
 import type { QueryClient } from '@tanstack/react-query'
 
@@ -33,7 +34,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: '星梦社 - 提供优质的 Galgame 资源下载和教程分享！',
       },
     ],
     links: [
@@ -44,6 +45,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: () => <NotFound message="呜哇...这里是未开拓的线路哦~杂鱼❤ (Bad End)" />,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
