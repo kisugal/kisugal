@@ -2,6 +2,7 @@ import { Elysia, t } from 'elysia';
 import { db } from '../database/database';
 import { user } from '../database/schema/auth-schema';
 import { eq } from 'drizzle-orm';
+import { auth } from '@api/auth/auth';
 
 const UserSchema = t.Object({
   id: t.String(),       // user 表的 id 是 text 类型
@@ -18,15 +19,17 @@ const usersRoute = new Elysia({ prefix: '/users' })
     '/:id',
     async ({ params, status }) => {
       // 使用 db.select() 安全查询（因为 db 实例没有挂载 schema）
-      const rows = await db
-        .select({
-          id: user.id,
-          name: user.name,
-          email: user.email,
-        })
-        .from(user)
-        .where(eq(user.id, params.id))
-        .limit(1);
+      // const rows = await db
+      //   .select({
+      //     id: user.id,
+      //     name: user.name,
+      //     email: user.email,
+      //   })
+      //   .from(user)
+      //   .where(eq(user.id, params.id))
+      //   .limit(1);
+
+      const rows = await auth
 
       const foundUser = rows[0];
 
